@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B2A41" />
+      <stop offset="100%" stop-color="#0A0F1E" />
+    </linearGradient>
+    
+    <!-- Accent Neon Blue Gradient -->
+    <linearGradient id="accentGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+
+    <!-- Emerald Green for Balance/Growth -->
+    <linearGradient id="greenGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    
+    <!-- Subtle glow filter -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Base Card Body (Maskable Safe Area Background) -->
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" />
+  
+  <!-- Outer glowing circle -->
+  <circle cx="256" cy="256" r="210" fill="none" stroke="#1B2A41" stroke-width="8" opacity="0.5" />
+  
+  <!-- Inner design group -->
+  <g transform="translate(116, 116)" filter="url(#glow)">
+    <!-- Main tracking/nodes path (SVG chart icon combined with wallet concept) -->
+    <!-- Background decorative grid lines -->
+    <line x1="0" y1="200" x2="280" y2="200" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8,8" opacity="0.15" />
+    <line x1="0" y1="120" x2="280" y2="120" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8,8" opacity="0.15" />
+    <line x1="0" y1="40" x2="280" y2="40" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8,8" opacity="0.15" />
+    
+    <!-- Stylized Wallet/Safe shape representing security and tracking -->
+    <rect x="20" y="80" width="240" height="170" rx="32" fill="#1B2A41" stroke="#3B82F6" stroke-width="6" opacity="0.9" />
+    <path d="M 120 80 L 160 30" stroke="#3B82F6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" />
+    
+    <!-- Upward Trend Chart Line cutting across the wallet -->
+    <path d="M -20 180 L 60 140 L 140 160 L 230 50 L 300 70" fill="none" stroke="url(#accentGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <!-- Glowing Node points -->
+    <circle cx="60" cy="140" r="10" fill="#3B82F6" stroke="#0A0F1E" stroke-width="4" />
+    <circle cx="140" cy="160" r="10" fill="#3B82F6" stroke="#0A0F1E" stroke-width="4" />
+    <circle cx="230" cy="50" r="12" fill="#E2E8F0" stroke="#3B82F6" stroke-width="5" />
+    
+    <!-- Coin slit / accent in wallet -->
+    <rect x="180" y="145" width="40" height="20" rx="10" fill="url(#greenGrad)" />
+    <circle cx="200" cy="155" r="4" fill="#E2E8F0" />
+  </g>
+</svg>

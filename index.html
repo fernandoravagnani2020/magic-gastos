@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport configured for iPhone notches (viewport-fit=cover is required for safe areas) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <title>Magic Gastos</title>
+  
+  <!-- PWA Manifest & Theme Color -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1B2A41">
+  
+  <!-- iOS Meta Tags for Home Screen Standalone App -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Magic Gastos">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  
+  <!-- Google Fonts for Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Primary Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== SPLASH SCREEN / CARGA ==================== -->
+  <div id="splash-screen" class="splash-screen active">
+    <div class="splash-content">
+      <div class="splash-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo-svg">
+          <defs>
+            <linearGradient id="splashGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2563EB" />
+              <stop offset="100%" stop-color="#3B82F6" />
+            </linearGradient>
+          </defs>
+          <rect x="30" y="90" width="452" height="332" rx="60" fill="#1B2A41" stroke="url(#splashGrad)" stroke-width="12" />
+          <path d="M 0 320 L 140 220 L 280 260 L 440 90 L 512 120" fill="none" stroke="url(#splashGrad)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="440" cy="90" r="30" fill="#E2E8F0" />
+        </svg>
+      </div>
+      <h1 class="splash-title">Magic Gastos</h1>
+      <div class="splash-loader"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIN & REGISTRATION SCREEN ==================== -->
+  <section id="login-screen" class="view-screen">
+    <div class="login-container">
+      <div class="login-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="logo-svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2563EB" />
+              <stop offset="100%" stop-color="#3B82F6" />
+            </linearGradient>
+          </defs>
+          <rect x="30" y="90" width="452" height="332" rx="60" fill="#1B2A41" stroke="url(#logoGrad)" stroke-width="12" />
+          <path d="M 0 320 L 140 220 L 280 260 L 440 90 L 512 120" fill="none" stroke="url(#logoGrad)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Small glowing circle for magic dust -->
+          <circle cx="440" cy="90" r="30" fill="#E2E8F0" />
+          <path d="M 230 180 L 245 195 M 245 180 L 230 195" stroke="#3B82F6" stroke-width="6" stroke-linecap="round" />
+          <path d="M 100 130 L 110 140 M 110 130 L 100 140" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </div>
+      
+      <h1 class="login-title">Magic Gastos</h1>
+      <p class="login-subtitle">Gestión mágica de finanzas personales</p>
+      
+      <!-- DYNAMIC FORM FOR LOGIN / SIGNUP -->
+      <form id="auth-form" class="login-form">
+        <!-- Display Username card when LOCKED to a user on device -->
+        <div id="locked-user-card" class="locked-user-card hidden">
+          <div class="locked-avatar" id="locked-avatar">U</div>
+          <div class="locked-details">
+            <span class="locked-label">Sesión registrada</span>
+            <span class="locked-name" id="locked-username">Usuario</span>
+          </div>
+        </div>
+
+        <!-- Username Input (Hidden when locked) -->
+        <div class="input-group" id="username-group">
+          <label for="username-input" class="input-label">Nombre de Usuario</label>
+          <input 
+            type="text" 
+            id="username-input" 
+            class="styled-input" 
+            placeholder="Ejemplo: Mateo" 
+            required
+            autocomplete="username"
+            autocorrect="off"
+            autocapitalize="words"
+          >
+        </div>
+        
+        <!-- Password Input (Always required for privacy) -->
+        <div class="input-group">
+          <label for="password-input" class="input-label">Contraseña</label>
+          <input 
+            type="password" 
+            id="password-input" 
+            class="styled-input" 
+            placeholder="Ingresa tu contraseña..." 
+            required
+            autocomplete="current-password"
+          >
+        </div>
+        
+        <button type="submit" id="auth-submit-btn" class="primary-btn pulse-glow">Ingresar</button>
+      </form>
+
+      <!-- Toggle Flow & Lock controls -->
+      <div class="auth-helper-links">
+        <a href="#" id="toggle-auth-mode" class="auth-link">¿No tienes cuenta? Regístrate</a>
+        <a href="#" id="change-user-link" class="auth-link hidden">No soy yo, cambiar cuenta</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN DASHBOARD SCREEN ==================== -->
+  <section id="app-screen" class="view-screen">
+    
+    <!-- HEADER BAR (Notch safe-area adjusted) -->
+    <header class="app-header">
+      <div class="user-greeting">
+        <div class="user-avatar" id="header-avatar">U</div>
+        <div class="user-info">
+          <span class="greeting-subtitle">Hola de nuevo,</span>
+          <span class="username" id="header-username">Usuario</span>
+        </div>
+      </div>
+      
+      <button id="logout-btn" class="icon-btn logout-btn" aria-label="Cerrar sesión">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- CONTENT WRAPPER -->
+    <main class="app-content">
+      
+      <!-- MONTH SELECTOR CARD -->
+      <section class="month-selector-card">
+        <button id="prev-month-btn" class="chevron-btn" aria-label="Mes anterior">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <span id="current-month-display" class="active-month-text">Junio 2026</span>
+        <button id="next-month-btn" class="chevron-btn" aria-label="Mes siguiente">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </section>
+
+      <!-- FINANCIAL SUMMARY CARD -->
+      <section class="summary-card glow-border">
+        <div class="summary-balance-container">
+          <span class="balance-label">Saldo Neto del Mes</span>
+          <h2 id="total-balance" class="balance-amount">$0.00</h2>
+        </div>
+        
+        <div class="summary-split">
+          <div class="split-column income">
+            <div class="split-header">
+              <div class="split-icon-bg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+              </div>
+              <span>Ingresos</span>
+            </div>
+            <span id="total-income" class="split-amount">$0.00</span>
+          </div>
+          
+          <div class="split-column expense">
+            <div class="split-header">
+              <div class="split-icon-bg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5"></line>
+                  <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+              </div>
+              <span>Gastos</span>
+            </div>
+            <span id="total-expenses" class="split-amount">$0.00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISUAL ANALYSIS (SVG CHARTS & PERCENTAGES) -->
+      <section class="analysis-section card-box">
+        <h3 class="section-title">Análisis de Gastos</h3>
+        
+        <div class="chart-container">
+          <div class="donut-chart-wrapper">
+            <!-- Dynamic SVG Donut Chart -->
+            <svg id="donut-svg" class="donut-svg" viewBox="0 0 200 200">
+              <circle class="donut-bg" cx="100" cy="100" r="70" />
+              <!-- Segments rendered dynamically -->
+              <g id="donut-segments"></g>
+            </svg>
+            <div class="donut-center-info">
+              <span class="donut-center-num" id="donut-center-percent">0%</span>
+              <span class="donut-center-label">Gastado</span>
+            </div>
+          </div>
+          
+          <!-- Category legends inside grid -->
+          <div id="category-legend-grid" class="category-legend-grid">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Horizontal visual bars for breakdown -->
+        <div class="breakdown-list" id="category-bars-list">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- TRANSACTION FEED -->
+      <section class="feed-section">
+        <div class="feed-header">
+          <h3 class="section-title">Historial Mensual</h3>
+          <span id="feed-count-tag" class="count-tag">0 Transacciones</span>
+        </div>
+        
+        <div id="empty-feed-state" class="empty-state">
+          <div class="empty-icon-container">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <p>No hay registros este mes</p>
+          <span class="empty-subtext">¡Toca el botón + abajo para agregar uno!</span>
+        </div>
+        
+        <div id="transactions-feed-list" class="transactions-feed-list">
+          <!-- Rendered dynamically with sliding and dates grouping -->
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- BOTTOM FLOATING NAVIGATION BAR (Home Indicator safe-area adjusted) -->
+    <nav class="bottom-nav">
+      <div class="nav-container">
+        <!-- Floating Action Button in Center (Very prominent, glowing, with custom notch offset) -->
+        <button id="add-transaction-btn" class="fab-btn" aria-label="Agregar Transacción">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+  </section>
+
+  <!-- ==================== BOTTOM SHEET MODAL (ADD TRANSACTION) ==================== -->
+  <div id="transaction-modal" class="modal-overlay">
+    <div class="bottom-sheet">
+      <!-- Drag handle line for premium mobile feel -->
+      <div class="sheet-drag-handle"></div>
+      
+      <div class="sheet-header">
+        <h3 id="modal-title">Registrar Transacción</h3>
+        <button id="close-modal-btn" class="icon-btn close-btn" aria-label="Cerrar modal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      
+      <form id="transaction-form" class="transaction-form">
+        <!-- Income/Expense Selector Tabs -->
+        <div class="transaction-type-selector">
+          <button type="button" id="tab-expense" class="type-tab active" data-type="gasto">
+            Gasto
+          </button>
+          <button type="button" id="tab-income" class="type-tab" data-type="ingreso">
+            Ingreso
+          </button>
+        </div>
+        
+        <!-- Large Numeric Amount Input -->
+        <div class="amount-input-container">
+          <span class="currency-symbol">$</span>
+          <input 
+            type="number" 
+            id="amount-input" 
+            class="amount-input" 
+            placeholder="0" 
+            step="0.01" 
+            min="0.01" 
+            required 
+            inputmode="decimal"
+          >
+        </div>
+        
+        <!-- Category Selector (Grid with Custom SVG icons) -->
+        <div class="form-group" id="category-group">
+          <label class="form-label">Categoría</label>
+          <div class="category-grid" id="modal-category-grid">
+            <!-- Populated dynamically via JS -->
+          </div>
+          <input type="hidden" id="selected-category" required>
+        </div>
+        
+        <!-- Date Selector (Default: Today) -->
+        <div class="form-group">
+          <label for="date-input" class="form-label">Fecha</label>
+          <input 
+            type="date" 
+            id="date-input" 
+            class="styled-input" 
+            required
+          >
+        </div>
+        
+        <!-- Observation (Optional Textarea) -->
+        <div class="form-group">
+          <label for="obs-input" class="form-label">Observación (Opcional)</label>
+          <textarea 
+            id="obs-input" 
+            class="styled-textarea" 
+            placeholder="Detalle o nota corta..." 
+            rows="2"
+            maxlength="150"
+          ></textarea>
+        </div>
+        
+        <!-- Submit Action -->
+        <button type="submit" class="submit-form-btn pulse-glow">Guardar Registro</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Service Worker registration script -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('Service Worker registrado correctamente.', reg.scope))
+          .catch((err) => console.error('Error al registrar Service Worker:', err));
+      });
+    }
+  </script>
+  
+  <!-- Primary Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
